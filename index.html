@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriMétéo MA — Farm weather &amp; irrigation advice for Morocco</title>
+<meta name="description" content="7-day weather forecast and irrigation advice for Moroccan farming cities, powered by the free Open-Meteo API. No account, no API key.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon" aria-hidden="true">🌱</span>
+    <div><h1>AgriMétéo <span>MA</span></h1><p>Farm weather &amp; irrigation advice — Morocco</p></div>
+  </div>
+  <button id="refreshBtn" class="btn" type="button">↻ Refresh</button>
+</header>
+
+<main>
+  <nav id="cityBar" class="city-bar" aria-label="Choose a city"></nav>
+
+  <div id="statusBanner" class="banner" role="status" hidden></div>
+
+  <section class="hero card" aria-live="polite">
+    <div class="hero-main">
+      <p class="hero-city" id="heroCity">—</p>
+      <p class="hero-temp"><span id="heroIcon" aria-hidden="true">🌡️</span> <span id="heroTemp">—</span></p>
+      <p class="hero-label" id="heroLabel">Loading forecast…</p>
+      <p class="hero-meta" id="heroMeta"></p>
+    </div>
+    <dl class="week-stats" id="weekStats"></dl>
+  </section>
+
+  <section aria-labelledby="adviceTitle">
+    <h2 id="adviceTitle">Today in the field</h2>
+    <div id="adviceList" class="advice-grid"></div>
+  </section>
+
+  <section aria-labelledby="forecastTitle">
+    <h2 id="forecastTitle">7-day forecast</h2>
+    <div id="forecastGrid" class="forecast-grid"></div>
+    <p class="hint">Click a day to see its field advice. ET₀ = reference evapotranspiration (FAO): roughly how much water crops + soil lose that day.</p>
+  </section>
+
+  <section class="card how" aria-labelledby="howTitle">
+    <h2 id="howTitle">How the advice works</h2>
+    <ul>
+      <li><strong>Skip irrigation</strong> when ≥10&nbsp;mm of rain is expected within 48&nbsp;h (or ≥5&nbsp;mm at ≥70% probability).</li>
+      <li><strong>Light top-up</strong> when 3–10&nbsp;mm is on the way; <strong>deep watering</strong> when ET₀ ≥ 6&nbsp;mm/day or it is ≥36&nbsp;°C with a dry forecast.</li>
+      <li>Extra warnings for heat ≥38&nbsp;°C, frost ≤2&nbsp;°C, spraying in wind ≥35&nbsp;km/h, heavy rain and hail storms.</li>
+    </ul>
+    <p class="hint">Rules are transparent heuristics for planning, not a substitute for checking your soil. Weather data: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (free, no key).</p>
+  </section>
+</main>
+
+<footer>
+  <p>Built by WAHBI Mohamed Amine · MIT License · Data © Open-Meteo contributors (CC BY 4.0)</p>
+</footer>
+
+<script src="lib/weather.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
